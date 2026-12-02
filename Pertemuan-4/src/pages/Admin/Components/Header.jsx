@@ -1,15 +1,28 @@
-import Button from "@/Pages/Admin/Components/Button";
+import Button from "@/pages/Admin/Components/Button";
+import { confirmLogout } from "@/Utils/Helpers/SwalHelpers";
+import { useAuthStateContext } from "@/pages/Auth/AuthContext";
 
 const Header = () => {
+  const { user } = useAuthStateContext();
+
   const toggleProfileMenu = () => {
     const menu = document.getElementById("profileMenu");
     if (menu) menu.classList.toggle("hidden");
   };
 
+  const handleLogout = () => {
+    confirmLogout(() => {
+      localStorage.removeItem("user");
+      location.href = "/";
+    });
+  };
+
   return (
     <header className="bg-white shadow-md">
       <div className="flex justify-between items-center px-6 py-4">
-        <h1 className="text-2xl font-semibold text-gray-800">Mahasiswa</h1>
+        <h1 className="text-2xl font-semibold text-gray-800">
+          Login sebagai: <strong>{user?.role}</strong>
+        </h1>
         <div className="relative">
           <Button
             onClick={toggleProfileMenu}
@@ -26,7 +39,7 @@ const Header = () => {
               Profile
             </a>
             <button
-              onClick={() => alert("Logout berhasil!")}
+              onClick={handleLogout}
               className="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100"
             >
               Logout
